@@ -1,13 +1,21 @@
 {
   "name": "Liora Social",
   "short_name": "Liora",
-  "description": "Discover, share, and connect around what you love.",
+  "description": "Liora is a social app where everyday people share what they love, inspire each other and connect through shared interests.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0D1012",
   "theme_color": "#0D1012",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
