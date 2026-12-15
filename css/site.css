@@ -465,6 +465,7 @@ main:focus { outline: none; }
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
   overflow: hidden;
 }
+.topic--own { background: linear-gradient(180deg, var(--t1) 20%, var(--t2)); }
 .topic__head { display: flex; align-items: center; gap: 12px; }
 .topic__cover { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; flex: none; background: rgba(255, 255, 255, 0.08); }
 .topic__cover img { object-fit: cover; }
@@ -476,20 +477,49 @@ main:focus { outline: none; }
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--ta, var(--primary));
   color: var(--surface);
   flex: none;
 }
 .topic__add .i { stroke-width: 2; }
 .topic__posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.topic__tile { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+.topic__tile { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+.topic__pic { width: 100%; height: 100%; }
 .topic__tile img { width: 100%; height: 100%; object-fit: cover; }
+.topic__by {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  max-width: calc(100% - 8px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(13, 16, 18, 0.6);
+  color: var(--icon);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* What people share */
 .share__grid { display: grid; gap: 24px; margin-top: 24px; }
 .share__item { padding-top: 12px; border-top: 1px solid var(--line); }
 .share__title { font-size: 20px; line-height: 28px; }
 .share__text { margin-top: 12px; color: var(--text-2); }
+
+/* Ideas: the lists of topic titles on the search pages */
+.ideas__grid { display: grid; gap: 32px; }
+.ideas__group { padding-top: 12px; border-top: 1px solid var(--line); }
+.ideas__title { font-size: 20px; line-height: 28px; }
+.ideas__list { margin-top: 12px; display: grid; gap: 8px; }
+.ideas__list li { position: relative; padding-left: 18px; color: var(--text-2); }
+.ideas__list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+
+/* A second row of chips in the last section */
+.more__next { margin-top: 40px; }
+.more__next .h2 { margin-bottom: 16px; }
 
 /* Questions */
 .qa__list { margin-top: 24px; border-bottom: 1px solid var(--line); }
@@ -738,6 +768,10 @@ main:focus { outline: none; }
 
   .share__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
 
+  .ideas__grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 32px; }
+  .more__next { margin-top: 64px; }
+  .more__next .h2 { margin-bottom: 24px; }
+
   .qa__grid { display: grid; grid-template-columns: 320px minmax(0, 736px); gap: 64px; }
   .qa__list { margin-top: 0; }
 
@@ -761,8 +795,7 @@ main:focus { outline: none; }
 
   .ftr { padding: 64px 0 40px; }
   .ftr__top { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
-  .ftr__links { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
-  .ftr__legal { margin-top: 56px; padding-top: 56px; display: flex; justify-content: space-between; }
+  .ftr__links { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }  .ftr__legal { margin-top: 56px; padding-top: 56px; display: flex; justify-content: space-between; }
 
   .catalog { padding-top: 0; padding-bottom: 88px; }
   .catalog .wrap { padding-top: 32px; }
